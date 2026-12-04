@@ -6,6 +6,8 @@ function add(parent,...children){parent.append(...children);return parent;}
 function button(text,fn,cls='btn btn-primary'){const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b;}
 function link(text,href,cls='text-link',external=false){const a=el('a',cls,text);a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;}
 function actions(...children){return add(el('div','actions'),...children);}
+// 本地向量插圖：僅作視覺輔助，文字仍由原有資料提供。
+function visual(name,cls='visual-icon',alt=''){const img=el('img',cls);img.src='assets/images/'+name+'.svg';img.alt=alt;img.width=100;img.height=100;img.decoding='async';return img;}
 function panel(...children){return add(el('article','panel'),...children);}
 function note(text){return el('p','notice',text);}
 function progress(value,total,label='進度'){const p=el('div','progress');p.setAttribute('role','progressbar');p.setAttribute('aria-label',label);p.setAttribute('aria-valuemin','0');p.setAttribute('aria-valuemax',String(total||1));p.setAttribute('aria-valuenow',String(value));const b=el('div','progress-bar');b.style.width=(total?value/total*100:0)+'%';return add(p,b);}
