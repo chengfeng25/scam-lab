@@ -3,3 +3,10 @@
 @media(max-width:640px){.filter-bar{grid-template-columns:1fr;gap:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:12px}.actions .btn{flex:1 1 auto}.choice{padding:10px;gap:8px}.choice .mark{font-size:.69rem}.panel{border-radius:14px}.chat{padding:12px}}
 
 .impact-metrics .metric b{color:#a83b29;overflow-wrap:anywhere}.feedback p{line-height:1.65}.feedback p+p{margin-top:8px}.choice .mark{white-space:normal;text-align:right;max-width:5em}
+
+/* V2.2 標籤修正：覆蓋 Bootstrap .mark 的黃色底色及舊版寬度限制 */
+.choice > span:nth-child(2){flex:1 1 0;min-width:0;overflow-wrap:anywhere;}
+.choice .mark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;max-width:none;white-space:nowrap;overflow-wrap:normal;text-align:center;padding:4px 9px;border-radius:999px;line-height:1.4;font-size:.76rem;font-weight:700;background:transparent;color:#365664;}
+.choice.correct .mark{background:#cdebdc;color:#176246;}
+.choice.wrong .mark{background:#f8d9d2;color:#873528;}
+@media(max-width:640px){.choice .mark{font-size:.69rem;padding:3px 7px;}}
