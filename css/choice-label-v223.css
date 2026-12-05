@@ -1,0 +1,17 @@
+/* V2.2.3：獨立標籤修正，覆蓋 Bootstrap .mark 與舊元件 CSS。 */
+.choice > span:nth-child(2) {
+  flex: 1 1 0%; min-width: 0; overflow-wrap: anywhere;
+}
+.choice > .mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; max-width: none; margin-left: auto;
+  white-space: nowrap; overflow-wrap: normal; word-break: normal;
+  text-align: center; padding: 4px 9px; border-radius: 999px;
+  font-size: .76rem; font-weight: 700; line-height: 1.4;
+  background: transparent; color: #365664;
+}
+.choice.correct > .mark { background: #cdebdc; color: #176246; }
+.choice.wrong > .mark { background: #f8d9d2; color: #873528; }
+@media (max-width: 640px) {
+  .choice > .mark { font-size: .69rem; padding: 3px 7px; }
+}
