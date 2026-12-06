@@ -1,79 +1,13 @@
-# Scam Lab V2.3 實際測試與驗收報告
+# V2.4 驗收報告（部分驗證）
+基準：檔案庫 V2.3 完整 ZIP 加上 V2.3.1 fixed-price-update ZIP，先解壓整合，再備份並修改。遠端 GitHub DNS 解析失敗，未比對線上版本。
 
-## 環境與範圍
+- Chromium / Playwright：已啟動 Chromium；HTTP localhost 與 file:// 皆因管理政策 ERR_BLOCKED_BY_ADMINISTRATOR 無法開啟。沒有實際渲染截圖或瀏覽器功能測試結果。
+- 靜態驗證：見下方自動檢查結果。
+- 尚未驗證：所有螢幕尺寸的實際版面、鍵盤／觸控、六組情境所有分支、計時超時、跨頁本機紀錄、圖表操作、快取、GitHub Pages、Safari 真機、無障礙標準及使用者測試。
+- 尚未完整實作：逐則聊天輸入動畫、完整新聞詳情重新排版、所有類型精準數據跳轉（原資料未涵蓋所有類型）、資源頁與紀錄頁專屬重新設計、完整圖表資料表與動態換算動畫。既有功能保留，尚無回歸測試保證。
+- 官方來源及日期沿用原始資料，未重新連線核實。購物主題沒有專屬模擬，連到相關的購物客服情境，不新增第七組。
 
-2026-12-06｜Chromium + Playwright（實際瀏覽器 DOM、CSS、JS 渲染及操作）。本機 HTTP server 由 curl 確認可存取（200），但 Chromium 對 localhost、127.0.0.1、file:// 及外部測試網址均回報 ERR_BLOCKED_BY_ADMINISTRATOR，因此採用 about:blank + set_content；將原有本地 CSS/JS/SVG 內嵌，測試替身提供 query、圖片路徑和 localStorage。程式包本身不包含測試替身。
-
-實際執行 55 項測試，55 項通過；本次主頁面捕捉到的 JS pageerror：0。另執行 HTML 靜態相對路徑檢查 248 個引用（全部存在）及 Node --check 所有 JS。
-
-## 執行結果
-
-|測試|結果|
-|---|---|
-|320px index 渲染／圖片／寬度|PASS|
-|320px challenge 渲染／圖片／寬度|PASS|
-|320px simulation 渲染／圖片／寬度|PASS|
-|320px statistics 渲染／圖片／寬度|PASS|
-|320px knowledge 渲染／圖片／寬度|PASS|
-|320px cases 渲染／圖片／寬度|PASS|
-|320px results 渲染／圖片／寬度|PASS|
-|320px resources 渲染／圖片／寬度|PASS|
-|320px quiz 渲染／圖片／寬度|PASS|
-|390px index 渲染／圖片／寬度|PASS|
-|390px challenge 渲染／圖片／寬度|PASS|
-|390px simulation 渲染／圖片／寬度|PASS|
-|390px statistics 渲染／圖片／寬度|PASS|
-|390px knowledge 渲染／圖片／寬度|PASS|
-|390px cases 渲染／圖片／寬度|PASS|
-|390px results 渲染／圖片／寬度|PASS|
-|390px resources 渲染／圖片／寬度|PASS|
-|390px quiz 渲染／圖片／寬度|PASS|
-|768px index 渲染／圖片／寬度|PASS|
-|768px challenge 渲染／圖片／寬度|PASS|
-|768px simulation 渲染／圖片／寬度|PASS|
-|768px statistics 渲染／圖片／寬度|PASS|
-|768px knowledge 渲染／圖片／寬度|PASS|
-|768px cases 渲染／圖片／寬度|PASS|
-|768px results 渲染／圖片／寬度|PASS|
-|768px resources 渲染／圖片／寬度|PASS|
-|768px quiz 渲染／圖片／寬度|PASS|
-|1024px index 渲染／圖片／寬度|PASS|
-|1024px challenge 渲染／圖片／寬度|PASS|
-|1024px simulation 渲染／圖片／寬度|PASS|
-|1024px statistics 渲染／圖片／寬度|PASS|
-|1024px knowledge 渲染／圖片／寬度|PASS|
-|1024px cases 渲染／圖片／寬度|PASS|
-|1024px results 渲染／圖片／寬度|PASS|
-|1024px resources 渲染／圖片／寬度|PASS|
-|1024px quiz 渲染／圖片／寬度|PASS|
-|1440px index 渲染／圖片／寬度|PASS|
-|1440px challenge 渲染／圖片／寬度|PASS|
-|1440px simulation 渲染／圖片／寬度|PASS|
-|1440px statistics 渲染／圖片／寬度|PASS|
-|1440px knowledge 渲染／圖片／寬度|PASS|
-|1440px cases 渲染／圖片／寬度|PASS|
-|1440px results 渲染／圖片／寬度|PASS|
-|1440px resources 渲染／圖片／寬度|PASS|
-|1440px quiz 渲染／圖片／寬度|PASS|
-|手機底部導覽選單及頁尾|PASS|
-|六情境 × 三選項 × 兩步（36 次分支）|PASS|
-|五情境抽取、超時、同頁解析、模擬跨頁紀錄|PASS|
-|五時間換算、單價驗證、圖表點選與鍵盤|PASS|
-|觸控模擬圖表|PASS|
-|案例篩選、時間軸、警訊展開與回饋|PASS|
-|知識庫搜尋、空白、展開|PASS|
-|舊格式樣本與清除確認（模擬儲存）|PASS|
-|localStorage 禁用備援|PASS|
-|減少動態效果|PASS|
-
-## 資料來源核對
-
-警政署 2026-09-03 公告及立法院 2026-07-01 表 3-1-2、3-1-3 已核對；六則原始案例報導皆已讀取相關內容，保留原始來源。165、警政署、刑事局、金管會及中央銀行主連結已透過網頁工具核對；165 打詐儀錶板網址由 165 官方公告確認，但該儀錶板本身未能直接開啟。其他沿用的知識及資源外部連結未逐一驗證。
-
-## 未驗證或限制
-
-- 真實 HTTP/HTTPS 瀏覽器導航、GitHub Pages 線上部署與完整網路資源載入未驗證；實際跨頁 localStorage、快取更新和既有使用者真實資料遷移需於部署後確認（測試替身已驗證舊格式樣本）。
-- iPhone Safari、Android 實機、Firefox、Edge 未驗證；觸控為 Chromium 模擬。未逐一操作全部內部超連結，僅檢查靜態資源路徑及部分互動。
-- 減少動態效果模式已驗證；一般動畫、滑鼠懸停提示及真機橫向操作未全面逐項驗證。截圖為內嵌渲染的實際 Chromium 畫面，不是線上部署截圖。
-- 未進行完整 WCAG 稽核或安全滲透測試。沒有加入未取得同口徑資料的月度趨勢圖。
-- 未取得 GitHub Repository 完整遠端檔案快照；本次更新差異以從檔案庫復原的 V2.2 + 兩修正包為基準，遠端若有額外手動修改請先比對。
+## 自動靜態檢查
+- HTML 本地資源及連結：262 項，缺失 []。
+- Node 語法檢查：18 個 JS，失敗 []。
+- 單價輸入：統計程式無建立 input，五組固定值沿用修正包（靜態檢查）。

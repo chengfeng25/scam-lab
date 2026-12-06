@@ -1,35 +1,29 @@
-# V2.3 更新包檔案清單
-
-基準：V2.2 完整包 → 第一版標籤修正 → 第二版標籤修正。
-
-## 新增
-- `CHANGELOG.md`
-- `UPDATE-MANIFEST.md`
-- `css/v23.css`
-- `js/data/case-timelines.js`
-- `js/data/simulation-feedback.js`
-- `js/data/statistics-data.js`
-- `js/home.js`
-- `js/statistics.js`
-
-## 取代
-- `README.md`
-- `TEST-REPORT.md`
-- `cases.html`
-- `challenge.html`
-- `index.html`
-- `js/cases.js`
-- `js/challenge.js`
-- `js/common.js`
-- `js/knowledge.js`
-- `js/results.js`
-- `js/simulation.js`
-- `knowledge.html`
-- `quiz.html`
-- `resources.html`
-- `results.html`
-- `simulation.html`
-- `statistics.html`
-
-## 刪除
-無需刪除任何舊檔。原有 Bootstrap、SVG、storage.js、既有資料檔均保留。
+# 更新清單（相對 V2.3.1）
+無需刪除舊檔。
+- 修改：CHANGELOG.md
+- 新增：DESIGN-SYSTEM.md
+- 修改：README.md
+- 修改：TEST-REPORT.md
+- 修改：UPDATE-MANIFEST.md
+- 新增：USER-TEST-GUIDE.md
+- 新增：assets/images/compare-car.svg
+- 新增：assets/images/compare-laptop.svg
+- 新增：assets/images/compare-phone.svg
+- 新增：assets/images/compare-salary.svg
+- 新增：assets/images/compare-scooter.svg
+- 修改：cases.html
+- 修改：challenge.html
+- 新增：css/v24.css
+- 修改：index.html
+- 修改：js/cases.js
+- 修改：js/challenge.js
+- 修改：js/common.js
+- 修改：js/knowledge.js
+- 修改：js/simulation.js
+- 修改：js/statistics.js
+- 修改：knowledge.html
+- 修改：quiz.html
+- 修改：resources.html
+- 修改：results.html
+- 修改：simulation.html
+- 修改：statistics.html

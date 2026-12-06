@@ -34,3 +34,8 @@
 
 ## 測試與限制
 詳見 TEST-REPORT.md。已用 Chromium 真實渲染及 Playwright 操作，因瀏覽器環境封鎖直接 HTTP、HTTPS、file:// 導航，測試以內嵌同份 HTML/CSS/JS/SVG、測試替身模擬網址及 localStorage 進行；不能等同真實 GitHub Pages 或 iPhone Safari 驗收。未推送或更改原 GitHub Repository。
+
+# V2.4 更新說明（優先於上方舊版說明）
+此版本以 V2.3.1 整合包為基準。先備份 GitHub 現有內容。解壓更新 ZIP，將根目錄的 HTML、CSS、JS、assets 與文件按原相對路徑覆蓋上傳至現有 repository，不需要新 repository。GitHub 網頁 Add file > Upload files，保持資料夾階層，Commit changes。Settings > Pages 確認原部署分支及根目錄設定，部署完成後開啟原網址。必要時 Ctrl+F5 重新整理。若有線上自行修改內容，先比對差異，避免覆蓋。
+
+維護：js/data/statistics-data.js 儲存日期、來源、月平均和分類統計；更換資料必須確認口徑與期間，時間換算使用 statDays/averageLoss；固定假設單價在 js/statistics.js。案例、知識、情境分別在 js/data/ 內，維護 ID 及來源。共用品牌樣式在 css/v24.css；Store 的鍵 scamLab.v2.learning 保持不變。測試時可用本機 HTTP 伺服器或 GitHub Pages。瀏覽器實測尚未完成，詳見 TEST-REPORT.md。
