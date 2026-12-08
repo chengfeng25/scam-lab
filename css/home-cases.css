@@ -1,0 +1,26 @@
+/* V2.6.1 首頁精選案例：僅影響此區塊，不覆蓋其他頁面的共用卡片。 */
+.home-case-section .section-heading{align-items:center;gap:14px 24px;margin-bottom:24px}
+.home-case-section .home-case-intro{color:#526773;margin:8px 0 0;font-size:.95rem;line-height:1.65}
+.home-case-section .home-case-all{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #b8d8cd;border-radius:9px;text-decoration:none;color:#14664f;font-weight:700;background:#fff;white-space:nowrap;transition:background .18s}
+.home-case-section .home-case-all:hover{background:#e6f3ee}
+#featured-cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+#featured-cases .home-case-card{display:flex;flex-direction:column;overflow:hidden;padding:0;border:1px solid #dce5e8;border-radius:18px;background:#fff;box-shadow:0 5px 18px #172d4009;transition:box-shadow .2s,transform .2s}
+#featured-cases .home-case-cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e6f3ee;margin:10px 10px 0;border-radius:11px}
+#featured-cases .home-case-image{width:100%;height:100%;display:block;object-fit:cover}
+#featured-cases .home-case-caption{position:absolute;right:9px;bottom:9px;border-radius:5px;background:#fff;color:#425765;padding:3px 7px;font-size:.68rem;font-weight:600;line-height:1.4}
+#featured-cases .home-case-body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column;min-width:0}
+#featured-cases .home-case-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+#featured-cases .home-case-meta .tag{margin:0;font-size:.78rem}
+#featured-cases .home-case-source{font-size:.75rem;color:#526773}
+#featured-cases .home-case-title{font-size:1.14rem;line-height:1.45;min-height:2.9em;margin:0 0 14px;letter-spacing:0;overflow-wrap:anywhere}
+#featured-cases .home-case-amount{display:flex;flex-direction:column;gap:3px;border-left:3px solid #c46a55;border-radius:0 8px 8px 0;padding:9px 12px;background:#fdf3ef;margin-bottom:15px}
+#featured-cases .home-case-amount span{font-size:.73rem;color:#79584e;font-weight:650;line-height:1.4}
+#featured-cases .case-loss{font-size:clamp(1.2rem,2.1vw,1.5rem);line-height:1.3;margin:0;font-weight:750;color:#a2382a;overflow-wrap:anywhere}
+#featured-cases .home-case-summary{color:#425765;font-size:.92rem;line-height:1.8;margin:0;overflow-wrap:anywhere}
+#featured-cases .home-case-link{margin:auto 20px 16px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 0;border-top:1px solid #e2e9ec;color:#14664f;text-decoration:none;font-size:.91rem;font-weight:750}
+#featured-cases .home-case-link:hover{text-decoration:underline}
+#featured-cases .home-case-arrow{display:grid;place-items:center;flex:none;width:34px;height:34px;background:#e6f3ee;border-radius:50%;font-size:1.15rem;transition:transform .18s}
+@media(hover:hover) and (pointer:fine){#featured-cases .home-case-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px #172d4012}#featured-cases .home-case-link:hover .home-case-arrow{transform:translateX(3px)}}
+@media(max-width:991px){#featured-cases{gap:14px}#featured-cases .home-case-body{padding:14px}#featured-cases .home-case-link{margin-inline:14px}#featured-cases .home-case-title{font-size:1.03rem}}
+@media(max-width:767px){#featured-cases{grid-template-columns:1fr;gap:16px}#featured-cases .home-case-card{border-radius:15px}#featured-cases .home-case-cover{margin:8px 8px 0;aspect-ratio:16/8}#featured-cases .home-case-body{padding:16px}#featured-cases .home-case-title{min-height:0;font-size:1.12rem}#featured-cases .home-case-link{margin-inline:16px}#featured-cases .case-loss{font-size:1.38rem}.home-case-section .section-heading{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){#featured-cases .home-case-card,#featured-cases .home-case-arrow,.home-case-section .home-case-all{transition:none;transform:none!important}}
