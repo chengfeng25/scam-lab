@@ -1,0 +1,24 @@
+/* V2.6.6 回顧本專用：摘要式收合卡片，不改快速體驗及故事結果。 */
+#review-book .sl-book-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#review-book .sl-book-count{margin:0}
+#review-book .sl-book-tools{display:flex;gap:8px;flex-wrap:wrap}
+#review-book .sl-book-tools .btn{font-size:.85rem;min-height:44px;padding:6px 12px}
+#review-book .sl-book-entries{gap:10px}
+#review-book .sl-book-item{padding:0;border-radius:13px;overflow:hidden}
+#review-book .sl-book-summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:78px;padding:12px 16px;cursor:pointer;background:#fff;transition:background .15s;}
+#review-book .sl-book-summary::-webkit-details-marker{display:none}
+#review-book .sl-book-summary:hover,#review-book .sl-book-item[open]>.sl-book-summary{background:#f2f8f6}
+#review-book .sl-book-summary:focus-visible{outline-offset:-4px}
+#review-book .sl-book-summary .sl-category{width:44px;height:44px}
+#review-book .sl-book-info{flex:1;min-width:0}
+#review-book .sl-book-title{display:block;font-weight:750;font-size:1.06rem;line-height:1.4;margin:2px 0 5px;overflow-wrap:anywhere}
+#review-book .sl-book-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap}
+#review-book .sl-book-reviewed{font-size:.78rem;font-weight:650;padding:1px 8px;border-radius:20px;background:#edf2f5;color:#405e6c}
+#review-book .sl-book-reviewed.is-reviewed{background:#e1f3ea;color:#17604c}
+#review-book .sl-book-chevron{display:block;width:10px;height:10px;flex:none;border-right:2px solid #405e6c;border-bottom:2px solid #405e6c;transform:rotate(45deg);margin:0 4px 5px 3px;transition:transform .15s}
+#review-book .sl-book-item[open] .sl-book-chevron{transform:rotate(225deg);margin-top:8px}
+#review-book .sl-book-body{padding:16px 20px 20px;border-top:1px solid #d3e0e5}
+#review-book .sl-book-body h4{font-size:1rem;font-weight:750;margin:18px 0 6px}
+#review-book .sl-book-body .actions{margin-top:16px}
+@media(max-width:575px){#review-book .sl-book-summary{padding:10px;gap:8px}#review-book .sl-book-summary .sl-category{width:32px;height:32px}#review-book .sl-book-title{font-size:1rem}#review-book .sl-book-body{padding:12px}#review-book .sl-book-tools{width:100%}#review-book .sl-book-tools .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){#review-book .sl-book-summary,#review-book .sl-book-chevron{transition:none}}
