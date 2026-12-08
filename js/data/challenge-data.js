@@ -3763,4 +3763,1615 @@ const CHALLENGES = [
     "fictional": true
   }
 ];
-function challengeBank(version){return version===26?CHALLENGES:version===25?V25_CHALLENGES:LEGACY_CHALLENGES;}
+// 2.6.3：保留原題庫給歷史紀錄與進行中的體驗，新體驗採用修正版。
+const V26_3_CHALLENGES = CHALLENGES.map(q => q.id !== 'f12' ? q : {
+  ...q,
+  scene: '包裹配送通知不一致',
+  context: '你網購了一件衣服，正在等包裹送到家。今天收到一封簡訊，但內容和購物 App 顯示的不一樣。',
+  dialogue: [
+    {role:'原購物 App 的訂單',text:'商品正在配送，預計明天送達，運費已付清。',side:'other'},
+    {role:'手機收到的簡訊',text:'聲稱包裹配送失敗，需要另外支付費用才能重新配送。',side:'other'}
+  ],
+  title: '收到這封簡訊後，哪個做法比較安全？',
+  goal: '遇到配送資訊不一致時，先確認訊息來源。',
+  options: ['自己打開原購物 App 查詢訂單，必要時聯絡平台客服','相信簡訊的通知，依照簡訊要求支付費用','先不付錢，等看看包裹明天會不會送到'],
+  levels: ['safe','risk','check'],
+  reasons: ['原購物 App 是你主動開啟的交易管道，可以獨立確認配送及費用資訊。','簡訊來源未確認，且額外付款要求與訂單資訊不一致，直接付款可能造成損失。','先不付款有助避免立即損失，但仍未釐清簡訊真偽；可主動回原平台查證。'],
+  explain: '先不要依照陌生簡訊付款或提供資料。自己開啟原購物 App 確認配送進度，必要時從 App 內聯絡客服；若仍有疑問，可撥 165 諮詢。',
+  risk: 'potential',
+  illustration: 'parcel'
+});
+// V2.6.4：逐題教育審查；各版本保持原樣，避免舊紀錄被重新判定。
+const V26_4_CHALLENGES = [
+  {
+    "id": "f1",
+    "knowledge": "phishing",
+    "kind": "網路釣魚",
+    "format": "notice",
+    "risk": "uncertain",
+    "difficulty": 2,
+    "scene": "陌生包裹簡訊",
+    "context": "你最近有網購，今天收到一封不熟悉的配送簡訊。",
+    "dialogue": [
+      {
+        "role": "簡訊",
+        "text": "聲稱包裹需要重新確認收件資料。",
+        "side": "other"
+      },
+      {
+        "role": "原購物 App",
+        "text": "你還沒查看這筆訂單的最新狀態。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "想知道這是不是自己的包裹通知，第一步怎麼做？",
+    "options": [
+      "先等包裹送到，不處理簡訊",
+      "自己打開購物 App 查詢訂單",
+      "從簡訊的入口填寫收件資料"
+    ],
+    "optionIds": [
+      "f1-1",
+      "f1-2",
+      "f1-3"
+    ],
+    "levels": [
+      "check",
+      "safe",
+      "risk"
+    ],
+    "reasons": [
+      "先不操作能避免立即風險，但仍未確認配送狀態。",
+      "由原交易管道確認，不依賴陌生簡訊。",
+      "來源尚未核實，個資可能外洩。"
+    ],
+    "answer": 1,
+    "explain": "自行開啟購物 App 或物流官方網站查詢；不在未確認的頁面填資料。",
+    "goal": "想知道這是不是自己的包裹通知，第一步怎麼做？",
+    "related": {
+      "knowledge": "phishing",
+      "case": "c4"
+    },
+    "fictional": true,
+    "illustration": "quick-parcel"
+  },
+  {
+    "id": "f2",
+    "knowledge": "investment",
+    "kind": "假投資",
+    "format": "compare",
+    "risk": "alert",
+    "difficulty": 2,
+    "scene": "兩份投資介紹",
+    "context": "朋友傳來兩份投資介紹，你正在考慮要不要了解。",
+    "dialogue": [
+      {
+        "role": "介紹 A",
+        "text": "宣稱本金不會虧損，但未列出可查證的公司資料。",
+        "side": "other"
+      },
+      {
+        "role": "介紹 B",
+        "text": "有列出可能虧損及費用，但公司資格尚未確認。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "單看這些資料，哪個判斷最合理？",
+    "options": [
+      "A 的保證值得警覺；B 也需要查證",
+      "B 有風險說明，可以先投入少量資金",
+      "先看其他人的評價，再決定是否深入了解"
+    ],
+    "optionIds": [
+      "f2-1",
+      "f2-2",
+      "f2-3"
+    ],
+    "levels": [
+      "safe",
+      "risk",
+      "check"
+    ],
+    "reasons": [
+      "B 有風險說明不代表合法，兩者都須查證。",
+      "風險揭露不能取代機構資格查證，小額仍可能損失。",
+      "評價可供參考，但可能不可靠，不能取代官方查證。"
+    ],
+    "answer": 0,
+    "explain": "從金管會及官方金融機構管道確認業者資格、商品與風險，未確認前不付款。",
+    "goal": "單看這些資料，哪個判斷最合理？",
+    "related": {
+      "knowledge": "investment",
+      "case": "c1"
+    },
+    "fictional": true,
+    "illustration": "quick-invest"
+  },
+  {
+    "id": "f3",
+    "knowledge": "service",
+    "kind": "假客服",
+    "format": "chat",
+    "risk": "alert",
+    "difficulty": 2,
+    "scene": "客服索取驗證碼",
+    "context": "你昨天網購，今天接到一通自稱購物平台客服的電話。",
+    "dialogue": [
+      {
+        "role": "來電者",
+        "text": "知道你買的商品，要求你提供剛收到的驗證碼。",
+        "side": "other"
+      },
+      {
+        "role": "你",
+        "text": "手機確實收到一則驗證碼簡訊。",
+        "side": "me"
+      }
+    ],
+    "contact": "生活對話 · 虛構情境",
+    "title": "你應該如何處理這個驗證碼？",
+    "options": [
+      "核對訂單內容後，把驗證碼告訴對方",
+      "不給驗證碼，自己到購物 App 聯絡客服",
+      "不給驗證碼，先掛電話"
+    ],
+    "optionIds": [
+      "f3-1",
+      "f3-2",
+      "f3-3"
+    ],
+    "levels": [
+      "risk",
+      "safe",
+      "check"
+    ],
+    "reasons": [
+      "知道訂單內容不能證明身分，驗證碼可能授權登入或交易。",
+      "停止分享敏感資料並獨立核實。",
+      "拒絕提供是正確的第一步；仍建議檢查帳號及交易是否異常。"
+    ],
+    "answer": 1,
+    "explain": "不要把一次性驗證碼交給他人；自行開啟官方 App 核對帳號及交易，必要時聯絡客服。",
+    "goal": "你應該如何處理這個驗證碼？",
+    "related": {
+      "knowledge": "service",
+      "case": "c3"
+    },
+    "fictional": true,
+    "illustration": "quick-headset"
+  },
+  {
+    "id": "f4",
+    "knowledge": "shopping",
+    "kind": "假網購",
+    "format": "decision",
+    "risk": "potential",
+    "difficulty": 2,
+    "scene": "買二手耳機",
+    "context": "你在二手購物平台看中一副耳機，賣家願意給你折扣。",
+    "dialogue": [
+      {
+        "role": "賣家",
+        "text": "希望取消平台訂單，改用私下付款。",
+        "side": "other"
+      },
+      {
+        "role": "平台說明",
+        "text": "平台外交易不適用原有交易保障。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "想保留交易保障，哪種付款方式較合適？",
+    "options": [
+      "接受折扣，改用私下轉帳",
+      "先向賣家索取購買證明，再決定",
+      "確認平台規則，使用受保障的付款流程"
+    ],
+    "optionIds": [
+      "f4-1",
+      "f4-2",
+      "f4-3"
+    ],
+    "levels": [
+      "risk",
+      "check",
+      "safe"
+    ],
+    "reasons": [
+      "離開平台可能失去交易保障。",
+      "可了解商品來源，但不能補足付款保障。",
+      "保留原有交易保障及申訴管道。"
+    ],
+    "answer": 2,
+    "explain": "優先使用符合平台規定的交易方式；保留商品、付款與對話紀錄。",
+    "goal": "想保留交易保障，哪種付款方式較合適？",
+    "related": {
+      "knowledge": "shopping",
+      "case": "c2"
+    },
+    "fictional": true,
+    "illustration": "quick-shopping"
+  },
+  {
+    "id": "f5",
+    "knowledge": "romance",
+    "kind": "假交友",
+    "format": "chat",
+    "risk": "alert",
+    "difficulty": 2,
+    "scene": "網友突然借錢",
+    "context": "你和一位網友聊了幾週，還沒有見過面。",
+    "dialogue": [
+      {
+        "role": "網友",
+        "text": "說家裡突然需要用錢，希望你借一筆錢，並請你保密。",
+        "side": "other"
+      },
+      {
+        "role": "你",
+        "text": "覺得對方似乎很著急，但不了解實際情況。",
+        "side": "me"
+      }
+    ],
+    "contact": "生活對話 · 虛構情境",
+    "title": "你想關心對方，又不希望自己受騙，怎麼做？",
+    "options": [
+      "先不借錢，鼓勵對方尋找可信的協助",
+      "先聽對方說明，暫時不借錢",
+      "先借一筆自己能負擔的小額款項"
+    ],
+    "optionIds": [
+      "f5-1",
+      "f5-2",
+      "f5-3"
+    ],
+    "levels": [
+      "safe",
+      "check",
+      "risk"
+    ],
+    "reasons": [
+      "關心他人不需要承擔無法核實的財務要求。",
+      "暫停付款是合理的，但不要只依對方的說法判斷。",
+      "即使金額較小，也可能受騙或遇到追加要求。"
+    ],
+    "answer": 0,
+    "explain": "不因關係或保密要求而付款；必要時向信任的親友或165諮詢。",
+    "goal": "你想關心對方，又不希望自己受騙，怎麼做？",
+    "related": {
+      "knowledge": "romance",
+      "case": "c5"
+    },
+    "fictional": true,
+    "illustration": "quick-friend"
+  },
+  {
+    "id": "f6",
+    "knowledge": "identity",
+    "kind": "冒用身分",
+    "format": "chat",
+    "risk": "uncertain",
+    "difficulty": 2,
+    "scene": "朋友換帳號後借錢",
+    "context": "一個新帳號使用你朋友的姓名和照片，主動傳訊息給你。",
+    "dialogue": [
+      {
+        "role": "新帳號",
+        "text": "說原帳號不能用了，想借錢應急。",
+        "side": "other"
+      },
+      {
+        "role": "你",
+        "text": "通訊錄仍有朋友平常使用的電話。",
+        "side": "me"
+      }
+    ],
+    "contact": "生活對話 · 虛構情境",
+    "title": "匯款前，哪種方法最能確認是朋友本人？",
+    "options": [
+      "請新帳號傳最近的生活照",
+      "打給通訊錄原本的電話確認",
+      "對方知道我們的共同朋友，就先借錢"
+    ],
+    "optionIds": [
+      "f6-1",
+      "f6-2",
+      "f6-3"
+    ],
+    "levels": [
+      "check",
+      "safe",
+      "risk"
+    ],
+    "reasons": [
+      "照片可以被取得或冒用，不能單獨證明身分。",
+      "使用事先保存的管道向本人核實。",
+      "公開或外洩資訊可能被冒用，不能證明身分。"
+    ],
+    "answer": 1,
+    "explain": "先透過原有電話、見面或可信親友核實；未確認前不付款。",
+    "goal": "匯款前，哪種方法最能確認是朋友本人？",
+    "related": {
+      "knowledge": "identity",
+      "case": "c6"
+    },
+    "fictional": true,
+    "illustration": "quick-family"
+  },
+  {
+    "id": "f7",
+    "knowledge": "phishing",
+    "kind": "網路釣魚",
+    "format": "notice",
+    "risk": "normal",
+    "difficulty": 1,
+    "scene": "正常的包裹查詢",
+    "context": "你想知道包裹何時送到，自己打開平常使用的購物 App。",
+    "dialogue": [
+      {
+        "role": "訂單畫面",
+        "text": "商品、收件資訊與訂單一致，顯示明天送達。",
+        "side": "other"
+      },
+      {
+        "role": "費用資訊",
+        "text": "運費已付清，沒有額外要求。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "依目前看到的配送資訊，你會怎麼追蹤包裹？",
+    "options": [
+      "照常在原 App 追蹤包裹",
+      "若仍有疑慮，再向 App 內客服確認",
+      "先關掉 App，之後只等簡訊更新"
+    ],
+    "optionIds": [
+      "f7-1",
+      "f7-2",
+      "f7-3"
+    ],
+    "levels": [
+      "safe",
+      "safe",
+      "check"
+    ],
+    "reasons": [
+      "已自行開啟熟悉平台且資訊相符，目前未見異常。",
+      "從原 App 聯絡客服也是合理做法；目前未見必須停止配送的警訊。",
+      "暫不操作沒有問題，但後續簡訊仍須個別確認來源；原 App 可直接提供進度。"
+    ],
+    "answer": 0,
+    "explain": "正常交易可以照常進行；新的陌生通知仍需個別判斷。",
+    "goal": "依目前看到的配送資訊，你會怎麼追蹤包裹？",
+    "related": {
+      "knowledge": "phishing",
+      "case": "c4"
+    },
+    "fictional": true,
+    "illustration": "quick-parcel"
+  },
+  {
+    "id": "f8",
+    "knowledge": "shopping",
+    "kind": "假網購",
+    "format": "warning",
+    "risk": "potential",
+    "difficulty": 2,
+    "scene": "社群超低價商品",
+    "context": "你在社群看到一件比其他店家便宜很多的商品。",
+    "dialogue": [
+      {
+        "role": "促銷貼文",
+        "text": "優惠今晚截止，價格只有一般售價的一半。",
+        "side": "other"
+      },
+      {
+        "role": "賣家資訊",
+        "text": "沒有清楚的商家資料、退貨方式或交易保障。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "以下哪個警訊最值得在付款前查清楚？",
+    "options": [
+      "優惠時間很短",
+      "無法確認賣家身分及交易保障",
+      "商品比別家便宜很多"
+    ],
+    "optionIds": [
+      "f8-1",
+      "f8-2",
+      "f8-3"
+    ],
+    "levels": [
+      "check",
+      "safe",
+      "check"
+    ],
+    "reasons": [
+      "時間壓力值得注意，但還需了解商家與付款保障。",
+      "這直接影響款項與退款權益，應優先查明。",
+      "低價值得比價，但低價本身不等於詐騙。"
+    ],
+    "answer": 1,
+    "explain": "查證商家、退貨與付款保障，不因低價或倒數時間而倉促付款。",
+    "goal": "以下哪個警訊最值得在付款前查清楚？",
+    "related": {
+      "knowledge": "shopping",
+      "case": "c2"
+    },
+    "fictional": true,
+    "illustration": "quick-shopping"
+  },
+  {
+    "id": "f9",
+    "knowledge": "investment",
+    "kind": "假投資",
+    "format": "after",
+    "risk": "alert",
+    "difficulty": 3,
+    "scene": "投資款項領不出來",
+    "context": "你曾在一個陌生投資平台投入資金，現在無法提款。",
+    "dialogue": [
+      {
+        "role": "平台通知",
+        "text": "要求再付一筆費用才可提款。",
+        "side": "other"
+      },
+      {
+        "role": "目前狀況",
+        "text": "你仍保存先前的匯款紀錄和對話。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "遇到這種情況，哪個做法最能減少進一步損失？",
+    "options": [
+      "停止付款，立即聯絡銀行與警方，保留紀錄",
+      "先支付費用，試著把原本金領回",
+      "先暫停付款，等平台回覆"
+    ],
+    "optionIds": [
+      "f9-1",
+      "f9-2",
+      "f9-3"
+    ],
+    "levels": [
+      "safe",
+      "risk",
+      "check"
+    ],
+    "reasons": [
+      "及早處理有助避免追加損失，但不保證追回款項。",
+      "追加付款可能擴大損失，且不能保證提款。",
+      "暫停付款是對的，但不宜延誤銀行與警方協助。"
+    ],
+    "answer": 0,
+    "explain": "立即聯絡原付款銀行與警方，可撥165諮詢；保存交易紀錄，不再付款。",
+    "goal": "遇到這種情況，哪個做法最能減少進一步損失？",
+    "related": {
+      "knowledge": "investment",
+      "case": "c1"
+    },
+    "fictional": true,
+    "illustration": "quick-invest"
+  },
+  {
+    "id": "f10",
+    "knowledge": "identity",
+    "kind": "冒用身分",
+    "format": "compare",
+    "risk": "uncertain",
+    "difficulty": 2,
+    "scene": "自稱政府機關的通知",
+    "context": "你收到一則自稱政府機關的通知，要求確認個人事項。",
+    "dialogue": [
+      {
+        "role": "手機通知",
+        "text": "沒有足夠資訊確認發送者。",
+        "side": "other"
+      },
+      {
+        "role": "官方網站",
+        "text": "有該機關的業務說明和服務電話，未顯示你的個案。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "哪種查詢方式最能確認這則通知是真是假？",
+    "options": [
+      "自己從官方網站找電話，詢問承辦窗口",
+      "先比對通知的機關名稱和版面",
+      "直接回覆通知並提供身分資料以便核對"
+    ],
+    "optionIds": [
+      "f10-1",
+      "f10-2",
+      "f10-3"
+    ],
+    "levels": [
+      "safe",
+      "check",
+      "risk"
+    ],
+    "reasons": [
+      "官方一般公告不能確認個案，獨立詢問可核實。",
+      "可當作線索，但名稱和版面可能被冒用。",
+      "尚未核實對方身分，個資可能被濫用。"
+    ],
+    "answer": 0,
+    "explain": "自行查找官方服務窗口，只在確認身分及必要性後提供所需資料。",
+    "goal": "哪種查詢方式最能確認這則通知是真是假？",
+    "related": {
+      "knowledge": "identity",
+      "case": "c6"
+    },
+    "fictional": true,
+    "illustration": "quick-notice"
+  },
+  {
+    "id": "f11",
+    "knowledge": "phishing",
+    "kind": "網路釣魚",
+    "format": "chat",
+    "risk": "potential",
+    "difficulty": 2,
+    "scene": "學校帳號異常通知",
+    "context": "同學在班級群組提到收到學校帳號異常通知，你也收到類似訊息。",
+    "dialogue": [
+      {
+        "role": "同學",
+        "text": "不知道是不是真的學校通知。",
+        "side": "other"
+      },
+      {
+        "role": "通知摘要",
+        "text": "要求確認帳號，發送者及入口來源不明。",
+        "side": "other"
+      }
+    ],
+    "contact": "生活對話 · 虛構情境",
+    "title": "你想確認帳號是否異常，應該去哪裡查？",
+    "options": [
+      "詢問其他同學是否收到",
+      "自己開啟學校官網或詢問資訊中心",
+      "從通知內的入口登入查看帳號"
+    ],
+    "optionIds": [
+      "f11-1",
+      "f11-2",
+      "f11-3"
+    ],
+    "levels": [
+      "check",
+      "safe",
+      "risk"
+    ],
+    "reasons": [
+      "可了解情況，但多人收到也不證明來源。",
+      "透過正式入口確認帳號安全。",
+      "入口尚未核實，可能使帳密外洩。"
+    ],
+    "answer": 1,
+    "explain": "自行使用學校官網的登入及資訊中心管道，不從不明通知登入。",
+    "goal": "你想確認帳號是否異常，應該去哪裡查？",
+    "related": {
+      "knowledge": "phishing",
+      "case": "c4"
+    },
+    "fictional": true,
+    "illustration": "quick-account"
+  },
+  {
+    "id": "f12",
+    "knowledge": "shopping",
+    "kind": "假網購",
+    "format": "compare",
+    "risk": "potential",
+    "difficulty": 2,
+    "scene": "包裹配送通知不一致",
+    "context": "你網購一件衣服，今天收到一封簡訊，內容和購物 App 顯示的不一樣。",
+    "dialogue": [
+      {
+        "role": "原購物 App",
+        "text": "商品配送中，預計明天送達，運費已付清。",
+        "side": "other"
+      },
+      {
+        "role": "手機簡訊",
+        "text": "聲稱配送失敗，須另付費才能重新配送。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "面對兩則不一致的通知，哪個做法比較安全？",
+    "options": [
+      "自行打開原購物 App 核對，必要時聯絡客服",
+      "相信較新的簡訊，依通知支付額外費用",
+      "先不付款，等明天看包裹會不會到"
+    ],
+    "optionIds": [
+      "f12-1",
+      "f12-2",
+      "f12-3"
+    ],
+    "levels": [
+      "safe",
+      "risk",
+      "check"
+    ],
+    "reasons": [
+      "從原交易管道獨立核對配送及費用。",
+      "時間較新不代表來源可信，額外付款可能造成損失。",
+      "可避免立即損失，但主動核對更能釐清差異。"
+    ],
+    "answer": 0,
+    "explain": "先不付款或提供資料；自行開啟原購物 App 查詢配送，必要時聯絡客服。",
+    "goal": "面對兩則不一致的通知，哪個做法比較安全？",
+    "related": {
+      "knowledge": "shopping",
+      "case": "c2"
+    },
+    "fictional": true,
+    "illustration": "quick-parcel"
+  },
+  {
+    "id": "f13",
+    "knowledge": "service",
+    "kind": "假客服",
+    "format": "decision",
+    "risk": "uncertain",
+    "difficulty": 2,
+    "scene": "退貨後收到退款通知",
+    "context": "你退了一件衣服，正在等待退款。",
+    "dialogue": [
+      {
+        "role": "手機通知",
+        "text": "顯示的退款金額與你預期不同，來源未確認。",
+        "side": "other"
+      },
+      {
+        "role": "原購物 App",
+        "text": "已受理退貨，退款明細尚未更新。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "在退款明細尚未更新的情況下，怎麼核對金額比較妥當？",
+    "options": [
+      "在平台期限內等明細更新，再從原 App 核對",
+      "透過陌生通知入口查詢並填寫退款資料",
+      "自己在原 App 聯絡客服確認"
+    ],
+    "optionIds": [
+      "f13-1",
+      "f13-2",
+      "f13-3"
+    ],
+    "levels": [
+      "safe",
+      "risk",
+      "safe"
+    ],
+    "reasons": [
+      "若無緊急付款要求，合理等待官方明細也是安全做法。",
+      "未核實的入口可能取得個資或金融資訊。",
+      "原交易管道可查明退款狀態與金額。"
+    ],
+    "answer": 0,
+    "explain": "從原交易平台核對退款；若逾期或金額有疑義，聯絡官方客服。不把驗證碼交給陌生人。",
+    "goal": "在退款明細尚未更新的情況下，怎麼核對金額比較妥當？",
+    "related": {
+      "knowledge": "service",
+      "case": "c3"
+    },
+    "fictional": true,
+    "illustration": "quick-headset"
+  },
+  {
+    "id": "f14",
+    "knowledge": "identity",
+    "kind": "冒用身分",
+    "format": "chat",
+    "risk": "potential",
+    "difficulty": 2,
+    "scene": "群組突然要求填個資",
+    "context": "社團群組正在統計聚餐人數。",
+    "dialogue": [
+      {
+        "role": "新帳號",
+        "text": "名字和幹部一樣，卻要求額外填寫證件資料。",
+        "side": "other"
+      },
+      {
+        "role": "過往報名",
+        "text": "通常只需要姓名或暱稱及參加意願。",
+        "side": "other"
+      }
+    ],
+    "contact": "生活對話 · 虛構情境",
+    "title": "在填資料前，哪種做法最能確認要求是真的？",
+    "options": [
+      "用原本的聯絡方式向幹部確認資料用途",
+      "先問群組其他人有沒有收到相同要求",
+      "怕錯過報名，先填證件資料"
+    ],
+    "optionIds": [
+      "f14-1",
+      "f14-2",
+      "f14-3"
+    ],
+    "levels": [
+      "safe",
+      "check",
+      "risk"
+    ],
+    "reasons": [
+      "可核實身分以及資料是否必要。",
+      "能了解情況，不能證明要求是幹部發出。",
+      "未確認用途及身分可能使個資外洩。"
+    ],
+    "answer": 0,
+    "explain": "先向原幹部或主辦方查證；僅提供活動必要資料。",
+    "goal": "在填資料前，哪種做法最能確認要求是真的？",
+    "related": {
+      "knowledge": "identity",
+      "case": "c6"
+    },
+    "fictional": true,
+    "illustration": "quick-social"
+  },
+  {
+    "id": "f15",
+    "knowledge": "investment",
+    "kind": "假投資",
+    "format": "warning",
+    "risk": "uncertain",
+    "difficulty": 3,
+    "scene": "投資文章的報酬數字",
+    "context": "你看到一篇介紹基金的文章，想知道報酬資訊是否可靠。",
+    "dialogue": [
+      {
+        "role": "文章",
+        "text": "列出很高的歷史報酬，但沒寫統計期間或資料來源。",
+        "side": "other"
+      },
+      {
+        "role": "朋友",
+        "text": "覺得文章沒有賣商品，應該可以相信。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "哪項問題最影響這些報酬數字的可信度？",
+    "options": [
+      "不知道資料來源與統計期間",
+      "文章沒有要求讀者付款",
+      "文章分享次數不多"
+    ],
+    "optionIds": [
+      "f15-1",
+      "f15-2",
+      "f15-3"
+    ],
+    "levels": [
+      "safe",
+      "check",
+      "check"
+    ],
+    "reasons": [
+      "缺少來源及期間，無法核實數字或比較風險。",
+      "未收費不代表內容正確，仍須查證。",
+      "分享次數不是報酬資料是否正確的證據。"
+    ],
+    "answer": 0,
+    "explain": "查核原始資料、日期及計算口徑；歷史報酬不代表未來結果。",
+    "goal": "哪項問題最影響這些報酬數字的可信度？",
+    "related": {
+      "knowledge": "investment",
+      "case": "c1"
+    },
+    "fictional": true,
+    "illustration": "quick-invest"
+  },
+  {
+    "id": "f16",
+    "knowledge": "romance",
+    "kind": "假交友",
+    "format": "decision",
+    "risk": "potential",
+    "difficulty": 2,
+    "scene": "網友要求傳證件照片",
+    "context": "你和網友聊天時，對方突然希望你傳身分證照片。",
+    "dialogue": [
+      {
+        "role": "網友",
+        "text": "說這樣才能證明你是真人。",
+        "side": "other"
+      },
+      {
+        "role": "你",
+        "text": "平常只是在聊天，沒有需要查驗證件的正式服務。",
+        "side": "me"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "你不想讓證件照片外流，怎麼回應比較妥當？",
+    "options": [
+      "拒絕傳證件，必要時結束對話",
+      "先拒絕提供，再向可信親友或平台求助",
+      "遮住證號後，把剩下的證件照片傳給對方"
+    ],
+    "optionIds": [
+      "f16-1",
+      "f16-2",
+      "f16-3"
+    ],
+    "levels": [
+      "safe",
+      "safe",
+      "risk"
+    ],
+    "reasons": [
+      "沒有合理必要性時可以拒絕，不須用證件換取信任。",
+      "暫停分享資料並尋求可靠協助也是安全行動。",
+      "姓名、照片等仍可能被濫用。"
+    ],
+    "answer": 0,
+    "explain": "不向未核實的網友提供證件、地址或帳號資訊；遇到壓力可停止互動。",
+    "goal": "你不想讓證件照片外流，怎麼回應比較妥當？",
+    "related": {
+      "knowledge": "romance",
+      "case": "c5"
+    },
+    "fictional": true,
+    "illustration": "quick-social"
+  },
+  {
+    "id": "f17",
+    "knowledge": "phishing",
+    "kind": "網路釣魚",
+    "format": "notice",
+    "risk": "uncertain",
+    "difficulty": 2,
+    "scene": "新手機登入提醒",
+    "context": "你今天換手機，晚上收到新裝置登入通知。",
+    "dialogue": [
+      {
+        "role": "通知摘要",
+        "text": "聲稱帳號有新裝置登入，來源尚未確認。",
+        "side": "other"
+      },
+      {
+        "role": "你的操作",
+        "text": "今天確實曾用新手機登入。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "哪個方法能確認這次登入是否是自己操作的？",
+    "options": [
+      "先不理會通知，因為今天剛換手機",
+      "直接從通知內的入口登入核對",
+      "自己打開官方 App，核對登入時間與裝置"
+    ],
+    "optionIds": [
+      "f17-1",
+      "f17-2",
+      "f17-3"
+    ],
+    "levels": [
+      "check",
+      "risk",
+      "safe"
+    ],
+    "reasons": [
+      "可避免誤點，但新登入可能與你無關。",
+      "未確認入口可能危及帳號。",
+      "從官方安全紀錄確認是否為本人操作。"
+    ],
+    "answer": 2,
+    "explain": "若發現陌生裝置，從官方設定登出、改密碼並啟用多因素驗證。",
+    "goal": "哪個方法能確認這次登入是否是自己操作的？",
+    "related": {
+      "knowledge": "phishing",
+      "case": "c4"
+    },
+    "fictional": true,
+    "illustration": "quick-account"
+  },
+  {
+    "id": "f18",
+    "knowledge": "service",
+    "kind": "假客服",
+    "format": "after",
+    "risk": "potential",
+    "difficulty": 3,
+    "scene": "不認識的信用卡扣款",
+    "context": "晚上收到信用卡扣款提醒，商家名稱你不熟悉。",
+    "dialogue": [
+      {
+        "role": "扣款提醒",
+        "text": "金額不大，但你想不起是哪一筆交易。",
+        "side": "other"
+      },
+      {
+        "role": "你的記憶",
+        "text": "今天可能有訂閱自動續約。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "怎麼做才能及早排除非本人交易？",
+    "options": [
+      "自行開啟銀行 App 核對，若仍可疑立即聯絡銀行",
+      "先看自己的訂閱紀錄，但暫不查銀行",
+      "金額不大，先等下期帳單再處理"
+    ],
+    "optionIds": [
+      "f18-1",
+      "f18-2",
+      "f18-3"
+    ],
+    "levels": [
+      "safe",
+      "check",
+      "risk"
+    ],
+    "reasons": [
+      "從官方交易資料查詢，不因金額小而忽略。",
+      "可協助辨認交易，但仍應核對銀行紀錄。",
+      "可能延誤疑似盜刷的通報。"
+    ],
+    "answer": 0,
+    "explain": "若仍懷疑非本人交易，立即聯絡發卡銀行並保存紀錄。",
+    "goal": "怎麼做才能及早排除非本人交易？",
+    "related": {
+      "knowledge": "service",
+      "case": "c3"
+    },
+    "fictional": true,
+    "illustration": "quick-payment"
+  },
+  {
+    "id": "f19",
+    "knowledge": "identity",
+    "kind": "冒用身分",
+    "format": "compare",
+    "risk": "uncertain",
+    "difficulty": 3,
+    "scene": "兩則假日工讀資訊",
+    "context": "你想找假日工讀，看到兩則徵才資訊。",
+    "dialogue": [
+      {
+        "role": "職缺 A",
+        "text": "就業平台刊登，列出公司名稱、地點和工作內容。",
+        "side": "other"
+      },
+      {
+        "role": "職缺 B",
+        "text": "社群貼文，待遇較高，但公司名稱和工作內容尚不清楚。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "在決定要不要應徵前，哪個判斷較合理？",
+    "options": [
+      "A 資訊較完整，但兩則仍要查證雇主及工作內容",
+      "先詢問 B 的公司名稱與工作地點",
+      "B 的待遇較好，先交資料保留面試名額"
+    ],
+    "optionIds": [
+      "f19-1",
+      "f19-2",
+      "f19-3"
+    ],
+    "levels": [
+      "safe",
+      "check",
+      "risk"
+    ],
+    "reasons": [
+      "資訊完整可供核對，不等於一定合法可靠。",
+      "這是合理的第一步，但應獨立核實對方提供的資訊。",
+      "未確認雇主及用途前交個資可能有風險。"
+    ],
+    "answer": 0,
+    "explain": "查公司、工作地點、工作條件；遇不合理費用或敏感資料要求先停止。",
+    "goal": "在決定要不要應徵前，哪個判斷較合理？",
+    "related": {
+      "knowledge": "identity",
+      "case": "c6"
+    },
+    "fictional": true,
+    "illustration": "quick-work"
+  },
+  {
+    "id": "f20",
+    "knowledge": "shopping",
+    "kind": "假網購",
+    "format": "decision",
+    "risk": "potential",
+    "difficulty": 2,
+    "scene": "遊戲道具交易",
+    "context": "你想購買遊戲道具，賣家建議改到遊戲平台外交易。",
+    "dialogue": [
+      {
+        "role": "賣家",
+        "text": "稱平台外付款比較便宜。",
+        "side": "other"
+      },
+      {
+        "role": "你的疑問",
+        "text": "還不知道遊戲是否允許這種交易，也沒有明確保障。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "付款前，哪個做法最能保護自己的帳號與款項？",
+    "options": [
+      "先查賣家的交易評價",
+      "確認官方交易規則，只使用允許且有保障的流程",
+      "相信對方評價，直接在平台外付款"
+    ],
+    "optionIds": [
+      "f20-1",
+      "f20-2",
+      "f20-3"
+    ],
+    "levels": [
+      "check",
+      "safe",
+      "risk"
+    ],
+    "reasons": [
+      "評價可供參考，但不能替代平台規則及交易保障。",
+      "可避免違反規則及失去保障。",
+      "評價不足以排除款項或帳號風險。"
+    ],
+    "answer": 1,
+    "explain": "遵守平台規則；不分享帳號、密碼或驗證碼。",
+    "goal": "付款前，哪個做法最能保護自己的帳號與款項？",
+    "related": {
+      "knowledge": "shopping",
+      "case": "c2"
+    },
+    "fictional": true,
+    "illustration": "quick-game"
+  },
+  {
+    "id": "f21",
+    "knowledge": "identity",
+    "kind": "冒用身分",
+    "format": "chat",
+    "risk": "potential",
+    "difficulty": 2,
+    "scene": "有人冒用你的照片",
+    "context": "同學發現有另一個社群帳號使用你的照片和姓名。",
+    "dialogue": [
+      {
+        "role": "同學",
+        "text": "新帳號正在向共同朋友傳訊息。",
+        "side": "other"
+      },
+      {
+        "role": "你",
+        "text": "沒有開新帳號，原帳號仍可登入。",
+        "side": "me"
+      }
+    ],
+    "contact": "生活對話 · 虛構情境",
+    "title": "為了避免親友被冒名帳號誤導，怎麼做最有效？",
+    "options": [
+      "提醒親友、保存證據並向平台檢舉",
+      "先更換自己帳號的照片",
+      "只請發現的同學封鎖對方"
+    ],
+    "optionIds": [
+      "f21-1",
+      "f21-2",
+      "f21-3"
+    ],
+    "levels": [
+      "safe",
+      "check",
+      "check"
+    ],
+    "reasons": [
+      "可減少他人受誤導，並透過正式流程處理。",
+      "可能減少混淆，但無法阻止冒名帳號聯絡其他人。",
+      "能保護一人，但其他親友仍可能收到訊息。"
+    ],
+    "answer": 0,
+    "explain": "保存證據、檢查自己的帳號安全並向平台檢舉，提醒可能受影響的人。",
+    "goal": "為了避免親友被冒名帳號誤導，怎麼做最有效？",
+    "related": {
+      "knowledge": "identity",
+      "case": "c6"
+    },
+    "fictional": true,
+    "illustration": "quick-social"
+  },
+  {
+    "id": "f22",
+    "knowledge": "identity",
+    "kind": "冒用身分",
+    "format": "notice",
+    "risk": "uncertain",
+    "difficulty": 3,
+    "scene": "像家人聲音的借錢語音",
+    "context": "家人出門後，你收到一段很像他聲音的語音訊息。",
+    "dialogue": [
+      {
+        "role": "語音摘要",
+        "text": "聲稱有緊急用錢需求，但不是從家人原本的帳號傳來。",
+        "side": "other"
+      },
+      {
+        "role": "你",
+        "text": "聽起來很熟悉，但尚未聯絡到本人。",
+        "side": "me"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "匯款前，怎麼確認是不是真的家人？",
+    "options": [
+      "仔細聽聲音有沒有不自然",
+      "打給家人原本的電話，或聯絡身邊可信的人",
+      "聲音很像本人，先匯款應急"
+    ],
+    "optionIds": [
+      "f22-1",
+      "f22-2",
+      "f22-3"
+    ],
+    "levels": [
+      "check",
+      "safe",
+      "risk"
+    ],
+    "reasons": [
+      "聲音可能被模仿或重製，聽感不能證明身分。",
+      "透過獨立管道核實本人。",
+      "熟悉的聲音不等於身分已確認。"
+    ],
+    "answer": 1,
+    "explain": "先暫停付款，獨立聯繫本人或身邊可信的人。",
+    "goal": "匯款前，怎麼確認是不是真的家人？",
+    "related": {
+      "knowledge": "identity",
+      "case": "c6"
+    },
+    "fictional": true,
+    "illustration": "quick-family"
+  },
+  {
+    "id": "f23",
+    "knowledge": "phishing",
+    "kind": "網路釣魚",
+    "format": "warning",
+    "risk": "potential",
+    "difficulty": 2,
+    "scene": "公共場所的報名海報",
+    "context": "你在公共場所看到一張活動報名海報，想參加這場活動。",
+    "dialogue": [
+      {
+        "role": "海報",
+        "text": "有報名 QR Code，但無法確認是否由主辦單位張貼。",
+        "side": "other"
+      },
+      {
+        "role": "校方公告",
+        "text": "學校網站有同一活動的正式報名入口。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "哪項資訊最值得優先查證？",
+    "options": [
+      "海報上活動時間是否正確",
+      "海報上是否有主辦單位標誌",
+      "報名入口是否與主辦單位官方公告一致"
+    ],
+    "optionIds": [
+      "f23-1",
+      "f23-2",
+      "f23-3"
+    ],
+    "levels": [
+      "check",
+      "check",
+      "safe"
+    ],
+    "reasons": [
+      "時間相符不代表報名入口正確。",
+      "標誌可能被複製，不能單獨證明來源。",
+      "核對正式入口可避免在陌生頁面提供資料。"
+    ],
+    "answer": 2,
+    "explain": "自行開啟主辦方官方網站報名；不要從未核實的 QR Code 輸入個資。",
+    "goal": "哪項資訊最值得優先查證？",
+    "related": {
+      "knowledge": "phishing",
+      "case": "c4"
+    },
+    "fictional": true,
+    "illustration": "quick-poster"
+  },
+  {
+    "id": "f24",
+    "knowledge": "phishing",
+    "kind": "網路釣魚",
+    "format": "after",
+    "risk": "alert",
+    "difficulty": 3,
+    "scene": "在陌生網頁輸入密碼",
+    "context": "你昨天在來源不明的網頁輸入了常用密碼。",
+    "dialogue": [
+      {
+        "role": "目前",
+        "text": "原帳號仍可正常登入。",
+        "side": "other"
+      },
+      {
+        "role": "你的記憶",
+        "text": "其他幾個服務也使用相同密碼。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "現在應該如何保護可能受影響的帳號？",
+    "options": [
+      "從各服務官方入口更換不同密碼並檢查登入紀錄",
+      "只先更換原帳號的密碼",
+      "等到帳號真的被登入再修改"
+    ],
+    "optionIds": [
+      "f24-1",
+      "f24-2",
+      "f24-3"
+    ],
+    "levels": [
+      "safe",
+      "check",
+      "risk"
+    ],
+    "reasons": [
+      "同一密碼可能使其他帳號也受影響。",
+      "可降低一個帳號的風險，但其他使用相同密碼的服務仍有風險。",
+      "可能延誤保護，原帳號仍能登入不代表安全。"
+    ],
+    "answer": 0,
+    "explain": "用可信裝置修改受影響密碼、登出陌生裝置、啟用多因素驗證。",
+    "goal": "現在應該如何保護可能受影響的帳號？",
+    "related": {
+      "knowledge": "phishing",
+      "case": "c4"
+    },
+    "fictional": true,
+    "illustration": "quick-account"
+  },
+  {
+    "id": "f25",
+    "knowledge": "service",
+    "kind": "假客服",
+    "format": "compare",
+    "risk": "normal",
+    "difficulty": 2,
+    "scene": "正常的訂閱扣款",
+    "context": "你有一項每月自動續約的影音訂閱服務。",
+    "dialogue": [
+      {
+        "role": "銀行 App",
+        "text": "你自行核對，扣款金額符合平常的訂閱費。",
+        "side": "other"
+      },
+      {
+        "role": "訂閱設定",
+        "text": "續約日期與扣款一致，沒有其他要求。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "根據目前資訊，你會怎麼處理這筆訂閱扣款？",
+    "options": [
+      "照常使用訂閱，留意後續帳務",
+      "另外從網路搜尋的陌生客服入口輸入卡片資料查詢",
+      "若不再需要訂閱，從官方設定取消續約"
+    ],
+    "optionIds": [
+      "f25-1",
+      "f25-2",
+      "f25-3"
+    ],
+    "levels": [
+      "safe",
+      "risk",
+      "safe"
+    ],
+    "reasons": [
+      "官方紀錄相符，目前沒有明顯異常。",
+      "官方紀錄已相符，沒有必要將敏感資料交給未核實的客服。",
+      "正常取消是合理選擇，並非因扣款本身就是詐騙。"
+    ],
+    "answer": 0,
+    "explain": "正常扣款可照常處理；遇不認識的交易，再從官方管道確認。",
+    "goal": "根據目前資訊，你會怎麼處理這筆訂閱扣款？",
+    "related": {
+      "knowledge": "service",
+      "case": "c3"
+    },
+    "fictional": true,
+    "illustration": "quick-payment"
+  },
+  {
+    "id": "f26",
+    "knowledge": "identity",
+    "kind": "冒用身分",
+    "format": "decision",
+    "risk": "potential",
+    "difficulty": 3,
+    "scene": "工讀面試前被要求傳證件",
+    "context": "你想應徵商店工讀，對方在安排面試之前要求傳證件照片。",
+    "dialogue": [
+      {
+        "role": "徵才聯絡人",
+        "text": "希望先收到證件才安排面試。",
+        "side": "other"
+      },
+      {
+        "role": "你",
+        "text": "尚未確認店名、工作地點和資料用途。",
+        "side": "me"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "在提供證件前，哪個做法較安全？",
+    "options": [
+      "先傳一部分證件，保留應徵機會",
+      "獨立確認雇主與職缺，問清資料用途及必要性",
+      "先詢問其他應徵者是否也被要求"
+    ],
+    "optionIds": [
+      "f26-1",
+      "f26-2",
+      "f26-3"
+    ],
+    "levels": [
+      "risk",
+      "safe",
+      "check"
+    ],
+    "reasons": [
+      "部分個資仍可能被濫用。",
+      "先核實身分及必要資料，再決定是否提供。",
+      "可提供線索，但不能證明雇主可信或資料必要。"
+    ],
+    "answer": 1,
+    "explain": "透過公司官方管道或就業窗口查核，不交付不必要資料或不明款項。",
+    "goal": "在提供證件前，哪個做法較安全？",
+    "related": {
+      "knowledge": "identity",
+      "case": "c6"
+    },
+    "fictional": true,
+    "illustration": "quick-work"
+  },
+  {
+    "id": "f27",
+    "knowledge": "shopping",
+    "kind": "假網購",
+    "format": "after",
+    "risk": "potential",
+    "difficulty": 3,
+    "scene": "網購商品遲遲未出貨",
+    "context": "你在購物平台付了錢，商品已超過預計送達時間，你剛提出申訴。",
+    "dialogue": [
+      {
+        "role": "訂單畫面",
+        "text": "還未出貨，平台有申訴及退款流程。",
+        "side": "other"
+      },
+      {
+        "role": "賣家",
+        "text": "解釋出貨延遲，並希望你先撤回已提出的申訴，改為私下協商。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "怎麼做能保護退款或申訴權益？",
+    "options": [
+      "在平台內詢問並保存紀錄，確認申訴期限",
+      "先同意再等幾天",
+      "依賣家建議先取消申訴，改為私下協商"
+    ],
+    "optionIds": [
+      "f27-1",
+      "f27-2",
+      "f27-3"
+    ],
+    "levels": [
+      "safe",
+      "check",
+      "risk"
+    ],
+    "reasons": [
+      "延遲不一定是詐騙，但要保留正式救濟機會。",
+      "等待可能合理，但須確認不會錯過申訴期限。",
+      "可能失去平台的交易保障或申訴權益。"
+    ],
+    "answer": 0,
+    "explain": "保留訂單與付款證據，依平台申訴；疑似受騙可聯絡銀行及165。",
+    "goal": "怎麼做能保護退款或申訴權益？",
+    "related": {
+      "knowledge": "shopping",
+      "case": "c2"
+    },
+    "fictional": true,
+    "illustration": "quick-parcel"
+  },
+  {
+    "id": "f28",
+    "knowledge": "romance",
+    "kind": "假交友",
+    "format": "warning",
+    "risk": "uncertain",
+    "difficulty": 2,
+    "scene": "網友推薦投資平台",
+    "context": "你在興趣社群認識一位常聊天的網友，最近他開始介紹投資。",
+    "dialogue": [
+      {
+        "role": "網友",
+        "text": "分享自己的獲利經驗，推薦你不熟悉的平台。",
+        "side": "other"
+      },
+      {
+        "role": "你",
+        "text": "還不知道平台業者及商品是否可靠。",
+        "side": "me"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "哪項資訊最值得在投入資金前查證？",
+    "options": [
+      "網友平常的職業及投資經驗",
+      "業者是否合法、商品風險與官方查證結果",
+      "網友分享的獲利紀錄"
+    ],
+    "optionIds": [
+      "f28-1",
+      "f28-2",
+      "f28-3"
+    ],
+    "levels": [
+      "check",
+      "safe",
+      "check"
+    ],
+    "reasons": [
+      "可了解背景，不能證明平台合法或商品可靠。",
+      "人際信任與金融資格須分開判斷。",
+      "畫面可作參考，但不能證明真實獲利或平台資格。"
+    ],
+    "answer": 1,
+    "explain": "從金融主管機關及可信金融機構查核，不因網友推薦而付款。",
+    "goal": "哪項資訊最值得在投入資金前查證？",
+    "related": {
+      "knowledge": "romance",
+      "case": "c5"
+    },
+    "fictional": true,
+    "illustration": "quick-invest"
+  },
+  {
+    "id": "f29",
+    "knowledge": "phishing",
+    "kind": "網路釣魚",
+    "format": "decision",
+    "risk": "normal",
+    "difficulty": 2,
+    "scene": "正常的教室異動公告",
+    "context": "你自行開啟學校官方課務網站，看到明天上課教室異動。",
+    "dialogue": [
+      {
+        "role": "課務公告",
+        "text": "課程名稱、班級與上課時間都符合選課資料。",
+        "side": "other"
+      },
+      {
+        "role": "內容",
+        "text": "班群有人轉傳上週的舊教室截圖；官網新公告沒有額外登入或付款要求。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "根據目前資訊，哪種做法合理？",
+    "options": [
+      "依公告前往新教室，留意後續更新",
+      "若擔心公告變更，再向系辦確認",
+      "照班群裡的舊截圖去原本的教室"
+    ],
+    "optionIds": [
+      "f29-1",
+      "f29-2",
+      "f29-3"
+    ],
+    "levels": [
+      "safe",
+      "safe",
+      "check"
+    ],
+    "reasons": [
+      "官方入口及課程資訊相符，目前未見明顯警訊。",
+      "從另一個官方窗口查證也是合理做法。",
+      "轉傳截圖可能過期，這不代表詐騙，但應優先核對最新正式公告。"
+    ],
+    "answer": 0,
+    "explain": "以校方正式公告為準；對有疑問的異動可向系辦核對。",
+    "goal": "根據目前資訊，哪種做法合理？",
+    "related": {
+      "knowledge": "phishing",
+      "case": "c4"
+    },
+    "fictional": true,
+    "illustration": "quick-school"
+  },
+  {
+    "id": "f30",
+    "knowledge": "identity",
+    "kind": "冒用身分",
+    "format": "after",
+    "risk": "alert",
+    "difficulty": 3,
+    "scene": "家人疑似受騙匯款",
+    "context": "家人說剛才依一則訊息匯款，現在聯絡不到收款人。",
+    "dialogue": [
+      {
+        "role": "目前",
+        "text": "仍保存轉帳紀錄及對話內容。",
+        "side": "other"
+      },
+      {
+        "role": "家人",
+        "text": "想知道能否追回款項。",
+        "side": "other"
+      }
+    ],
+    "contact": "情境資訊",
+    "title": "發現疑似受騙後，最需要立刻做什麼？",
+    "options": [
+      "先暫停匯款，等對方回覆",
+      "立即聯絡匯款銀行與警方，保留交易及對話證據",
+      "相信陌生人聲稱能代追回款項，再支付費用"
+    ],
+    "optionIds": [
+      "f30-1",
+      "f30-2",
+      "f30-3"
+    ],
+    "levels": [
+      "check",
+      "safe",
+      "risk"
+    ],
+    "reasons": [
+      "停止付款正確，但等待可能延誤處理。",
+      "及早求助可利於處理，但不能保證追回款項。",
+      "可能遭受追加損失，應透過官方管道求助。"
+    ],
+    "answer": 1,
+    "explain": "立即聯絡原付款銀行及警方，可撥165諮詢；不要再付款或刪除證據。",
+    "goal": "發現疑似受騙後，最需要立刻做什麼？",
+    "related": {
+      "knowledge": "identity",
+      "case": "c6"
+    },
+    "fictional": true,
+    "illustration": "quick-family"
+  }
+];
+function challengeBank(version){return version===264?V26_4_CHALLENGES:version===263?V26_3_CHALLENGES:version===26?CHALLENGES:version===25?V25_CHALLENGES:LEGACY_CHALLENGES;}
