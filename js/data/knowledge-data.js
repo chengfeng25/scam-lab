@@ -91,3 +91,8 @@ const KNOWLEDGE = [
     "case": "c6"
   }
 ];
+
+// 延伸主題沿用原知識 ID 與來源。
+const V25_EXTENSIONS={phishing:'校園帳號、QR Code、密碼外洩：從官方入口核對，使用不同密碼與多因素驗證。',identity:'求職、社群冒用、AI 深偽：熟悉聲音與照片不等於本人，透過原聯絡管道核實；確認資料必要性。',shopping:'遊戲物品與二手交易：確認平台規範與保障，不分享帳號或驗證碼。',service:'金融交易通知：自行核對銀行正式紀錄，不熟悉的交易立即聯絡銀行。',investment:'理財文章：核對原始來源、日期及機構資格，區分資訊不足與明確風險。',romance:'隱私界線：可保持關心而不交付非必要資料或未核實款項。'};
+
+KNOWLEDGE.forEach(k=>{k.extension=V25_EXTENSIONS[k.id];});
